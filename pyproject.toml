@@ -1,0 +1,14 @@
+[project]
+name = "tls-ct-server"
+version = "1.0.0"
+description = "HTTP 查询服务:DuckDB 远程查询 miniopendata/tls-ct(CT 证书透明度数据集)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "slow: 需要真实访问 Hugging Face 的集成测试(-m slow 显式运行)",
+]
+addopts = "-m 'not slow'"
+filterwarnings = ["ignore::DeprecationWarning"]

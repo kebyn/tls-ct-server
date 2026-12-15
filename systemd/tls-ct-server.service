@@ -1,0 +1,18 @@
+[Unit]
+Description=tls-ct-server (DuckDB remote query over miniopendata/tls-ct)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/tls-ct-server
+EnvironmentFile=-/opt/tls-ct-server/.env
+ExecStart=/usr/bin/env uvicorn app.main:app --host ${HOST:-0.0.0.0} --port ${PORT:-8000}
+Restart=on-failure
+RestartSec=5
+# DuckDB 溢出落盘目录
+Environment=TEMPDIR=/var/lib/tls-ct-server/tmp
+ExecStartPre=/usr/bin/mkdir -p /var/lib/tls-ct-server/tmp
+
+[Install]
+WantedBy=multi-user.target
